@@ -16,7 +16,9 @@
     hotTags: $("#hotTags"),
     themeToggle: $("#themeToggle"),
     toast: $("#toast"),
-    header: $(".site-header")
+    header: $(".site-header"),
+    sideList: $("#sideList"),
+    sideTotal: $("#sideTotal")
   };
 
   let activeCategory = "all";
@@ -111,6 +113,68 @@
     });
   }
 
+  /* ---------- 渲染：左侧分类导航 ---------- */
+  function renderSideNav() {
+    if (!els.sideList) return;
+    const total = CATEGORIES.reduce((s, c) => s + c.sites.length, 0);
+    if (els.sideTotal) els.sideTotal.textContent = total;
+
+    const items = [
+      `<a class="side-link top-link" href="#top" data-target="top"><span class="side-emoji">🏠</span>首页 / 搜索</a>`,
+      ...CATEGORIES.map((c) => `
+        <a class="side-link" href="#cat-${c.id}" data-target="${c.id}">
+          <span class="side-emoji">${c.emoji}</span>${esc(c.name)}
+          <span class="side-count">${c.sites.length}</span>
+        </a>`),
+      `<a class="side-link" href="#features" data-target="features"><span class="side-emoji">💡</span>关于简导航</a>`
+    ];
+    els.sideList.innerHTML = items.join("");
+
+    $$(".side-link", els.sideList).forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const target = link.dataset.target;
+        // 点击分类时，重置搜索与筛选，确保目标分类可见
+        if (CATEGORIES.some((c) => c.id === target)) {
+          e.preventDefault();
+          query = "";
+          els.searchInput.value = "";
+          activeCategory = "all";
+          renderTabs();
+          renderDirectory();
+          setActiveSideLink(target);
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`cat-${target}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          history.replaceState(null, "", `#cat-${target}`);
+        } else {
+          setActiveSideLink(target);
+        }
+      });
+    });
+  }
+
+  function setActiveSideLink(target) {
+    if (!els.sideList) return;
+    $$(".side-link", els.sideList).forEach((l) => l.classList.toggle("active", l.dataset.target === target));
+  }
+
+  // 滚动高亮：根据视口位置自动点亮当前分类
+  function updateSideOnScroll() {
+    if (!els.sideList || window.innerWidth < 1100) return;
+    const blocks = $$(".cat-block");
+    if (!blocks.length) return;
+    const line = 160; // 视口顶部往下 160px 作为判定线
+    let current = "top";
+    for (const b of blocks) {
+      if (b.getBoundingClientRect().top <= line) current = b.id.replace("cat-", "");
+    }
+    // 已滚过所有分类到底部区域
+    const features = $("#features");
+    if (features && features.getBoundingClientRect().top <= line) current = "features";
+    setActiveSideLink(current);
+  }
+
   /* ---------- 渲染：目录 ---------- */
   function matches(site, q) {
     if (!q) return true;
@@ -142,7 +206,7 @@
     els.resultCount.textContent = q || activeCategory !== "all" ? `找到 ${total} 个网站` : `共 ${CATEGORIES.reduce((s, c) => s + c.sites.length, 0)} 个精选站点`;
 
     els.directoryContent.innerHTML = cats.map((cat) => `
-      <div class="cat-block" style="--accent:${cat.color}">
+      <div class="cat-block" id="cat-${cat.id}" style="--accent:${cat.color}">
         <div class="cat-block-head">
           <span class="cat-block-icon">${cat.emoji}</span>
           <span class="cat-block-title">${esc(cat.name)} <span class="cat-block-count">${cat.sites.length}</span></span>
@@ -224,13 +288,20 @@
     }
   });
 
-  /* ---------- 滚动时头部样式 ---------- */
+  /* ---------- 滚动时头部样式 + 左侧高亮 ---------- */
+  let scrollTick = false;
   window.addEventListener("scroll", () => {
     els.header.classList.toggle("scrolled", window.scrollY > 8);
+    if (!scrollTick) {
+      scrollTick = true;
+      requestAnimationFrame(() => { updateSideOnScroll(); scrollTick = false; });
+    }
   }, { passive: true });
 
   /* ---------- 初始化 ---------- */
   renderCollections();
   renderTabs();
   renderDirectory();
+  renderSideNav();
+  updateSideOnScroll();
 })();
