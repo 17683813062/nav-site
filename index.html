@@ -10,6 +10,21 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- 左侧分类导航 -->
+  <aside class="side-nav" id="sideNav" aria-label="分类导航">
+    <div class="side-head">
+      <a class="side-brand" href="#top">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><rect width="64" height="64" rx="17" fill="currentColor"/><path d="M18 27l14-10 14 10v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V27z" fill="#fff"/><circle cx="32" cy="34" r="5.5" fill="currentColor"/></svg>
+        </span>
+        <span>简导航</span>
+      </a>
+      <span class="side-title">分类导航</span>
+    </div>
+    <nav class="side-list" id="sideList" aria-label="网站分类列表"></nav>
+    <div class="side-foot"><span class="side-dot"></span> 共 <b id="sideTotal">0</b> 个精选站点</div>
+  </aside>
+
   <!-- 顶部导航 -->
   <header class="site-header" id="top">
     <div class="wrap header-inner">
