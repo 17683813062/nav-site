@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="简导航 —— 精选优质网站导航，一站式中文上网入口。AI工具、学习成长、设计素材、开发编程、影音娱乐，打开即用，秒开无广告。" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>简导航 · 精选优质网站导航</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366f1'/%3E%3Cpath d='M18 26l14-10 14 10v18a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V26z' fill='white'/%3E%3Ccircle cx='32' cy='33' r='5' fill='%236366f1'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="简导航首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34"><rect width="64" height="64" rx="17" fill="currentColor"/><path d="M18 27l14-10 14 10v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V27z" fill="#fff"/><circle cx="32" cy="34" r="5.5" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">简导航<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#collections">精选合集</a>
+        <a href="#directory">网站目录</a>
+        <a href="#features">关于我们</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="切换主题" aria-label="切换深浅主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="ghost-btn" href="#directory">浏览全部 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 搜索区 -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-badge"><span class="pulse"></span> 3000+ 优质站点 · 人工精选 · 每日更新</div>
+        <h1>把好网站，<span class="grad">装进一个首页</span></h1>
+        <p class="hero-sub">专注中文互联网的一站式网址导航。没有弹窗，没有广告，只有干净、稳定、真正有用的网站。</p>
+
+        <div class="searchbox" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索网站名称、关键词或网址…" autocomplete="off" aria-label="搜索网站" />
+          <kbd class="search-kbd">/</kbd>
+          <button class="search-go" id="searchGo" type="button" aria-label="搜索">搜索</button>
+        </div>
+        <div class="hot-tags" id="hotTags">
+          <span class="hot-label">热门：</span>
+          <button class="tag" data-q="AI">AI 工具</button>
+          <button class="tag" data-q="设计">设计素材</button>
+          <button class="tag" data-q="编程">开发编程</button>
+          <button class="tag" data-q="学习">学习成长</button>
+          <button class="tag" data-q="效率">效率办公</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>3000<span>+</span></strong><span>收录站点</span></div>
+          <div class="stat"><strong>36<span>万</span></strong><span>月度活跃用户</span></div>
+          <div class="stat"><strong>99.9<span>%</span></strong><span>全年可用率</span></div>
+          <div class="stat"><strong>0</strong><span>弹窗广告</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选合集 -->
+    <section class="section" id="collections">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">今日精选</span>
+            <h2>每个分类，都替你试过一遍</h2>
+          </div>
+          <a class="more-link" href="#directory">查看全部 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </div>
+    </section>
+
+    <!-- 网站目录 -->
+    <section class="section directory" id="directory">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">网站目录</span>
+            <h2>按场景分类，直达你要的网站</h2>
+          </div>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="网站分类"></div>
+        <div id="directoryContent"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-emoji">🔍</div>
+          <h3>没有找到相关网站</h3>
+          <p>换个关键词试试，或者点击上方分类浏览。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 / 特色 -->
+    <section class="section features" id="features">
+      <div class="wrap">
+        <div class="section-head center">
+          <div>
+            <span class="eyebrow">为什么选择简导航</span>
+            <h2>好网站，不该被算法淹没</h2>
+            <p class="section-desc">我们只做一件事——把干净、稳定、真正有用的网站，放到你打开浏览器就能看到的位置。</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card"><div class="feature-icon fi-1">🔍</div><h3>精准搜索</h3><p>输入关键词即可在全部站点中秒级检索，支持名称、简介与网址匹配。</p></div>
+          <div class="feature-card"><div class="feature-icon fi-2">🛡️</div><h3>人工审核</h3><p>每个站点上线前都经过实际访问与检测，拒绝诱导下载与失效链接。</p></div>
+          <div class="feature-card"><div class="feature-icon fi-3">⚡</div><h3>秒开无广告</h3><p>纯静态页面渲染，首屏极速加载，没有弹窗、开屏与倒计时。</p></div>
+          <div class="feature-card"><div class="feature-icon fi-4">🌗</div><h3>日夜双主题</h3><p>跟随系统自动切换，也可手动选择，深夜浏览不刺眼。</p></div>
+          <div class="feature-card"><div class="feature-icon fi-5">📱</div><h3>多端自适应</h3><p>电脑、平板、手机同一套体验，支持添加到桌面像 App 一样打开。</p></div>
+          <div class="feature-card"><div class="feature-icon fi-6">⌨️</div><h3>键盘直达</h3><p>按下斜杠键即可聚焦搜索框，回车快速查找，效率拉满。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>把简导航设为首页，从今天开始高效上网</h2>
+          <p>收藏你常用的网站，一次点击直达用途。</p>
+        </div>
+        <a class="cta-btn" href="#top">回到顶部 ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="26" height="26"><rect width="64" height="64" rx="17" fill="currentColor"/><path d="M18 27l14-10 14 10v17a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V27z" fill="#fff"/><circle cx="32" cy="34" r="5.5" fill="currentColor"/></svg>
+        </span>
+        <span>简导航 · 让上网回归简单</span>
+      </div>
+      <p>本站为演示项目，链接均指向对应官方网站，版权归各站点所有。</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
